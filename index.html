@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Be My Valentine ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  text-align: center;
+}
+
+h1 {
+  color: white;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  background: #333;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Will you be my Valentine? ❤️</h1>
+
+  <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+  <button id="noBtn" onclick="noClicked()">No 💔</button>
+</div>
+
+<script>
+let yesSize = 20;
+let noSize = 20;
+
+const noMessages = [
+  "Are you sure? 🥺",
+  "Think again 😢",
+  "Pleaseee 🥹",
+  "Don't do this to me 💔",
+  "Last chance 😭"
+];
+
+let clickCount = 0;
+
+function noClicked() {
+
+  yesSize += 8;
+  noSize -= 3;
+
+  document.getElementById("yesBtn").style.fontSize = yesSize + "px";
+  document.getElementById("noBtn").style.fontSize = noSize + "px";
+
+  if (clickCount < noMessages.length) {
+    document.getElementById("noBtn").innerText = noMessages[clickCount];
+    clickCount++;
+  } else {
+    document.getElementById("noBtn").innerText = "Try again 😜";
+  }
+
+  if (noSize < 8) {
+    noSize = 8;
+  }
+}
+
+function yesClicked() {
+  document.body.innerHTML = `
+    <div style="text-align:center;margin-top:35vh;color:white;">
+      <h1>YAYYYYY 😍❤️</h1>
+      <p style="font-size:24px;">
+        I knew you couldn't resist me 😏💖 <br><br>
+        Congratulations 🎉 <br>
+        You are officially my Valentine now 😌❤️<br><br>
+        No returns. No refunds. Forever mine 😈💕
+      </p>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
